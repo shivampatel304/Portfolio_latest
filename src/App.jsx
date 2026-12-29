@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 
 // ─── Magnetic cursor dot ───
 function useMouse() {
@@ -205,7 +205,7 @@ function SkillTag({ name, delay = 0 }) {
 }
 
 // ─── Timeline item ───
-function TimelineItem({ role, company, location, period, points, index }) {
+function TimelineItem({ role, company, location, period, note, points, index }) {
   const [ref, visible] = useInView(0.15);
   const isLeft = index % 2 === 0;
   return (
@@ -226,6 +226,7 @@ function TimelineItem({ role, company, location, period, points, index }) {
           <h3>{role}</h3>
           <span className="tl-company">{company}</span>
           <span className="tl-meta">{location} · {period}</span>
+          {note && <span className="tl-meta">{note}</span>}
         </div>
         <ul>
           {points.map((p, i) => <li key={i}>{p}</li>)}
@@ -236,7 +237,7 @@ function TimelineItem({ role, company, location, period, points, index }) {
 }
 
 // ─── Project card ───
-function ProjectCard({ title, tech, points, index }) {
+function ProjectCard({ title, status, link, tech, points, index }) {
   const [ref, visible] = useInView(0.15);
   return (
     <div
@@ -250,12 +251,18 @@ function ProjectCard({ title, tech, points, index }) {
       <GlowCard className="project-card">
         <div className="project-number">0{index + 1}</div>
         <h3>{title}</h3>
+        {status && <span className="project-status">{status}</span>}
         <div className="project-tech">
           {tech.map((t, i) => <span key={i} className="tech-tag">{t}</span>)}
         </div>
         <ul>
           {points.map((p, i) => <li key={i}>{p}</li>)}
         </ul>
+        {link && (
+          <a className="project-link" href={link} target="_blank" rel="noopener noreferrer" aria-label={`${title} on GitHub`}>
+            View on GitHub →
+          </a>
+        )}
       </GlowCard>
     </div>
   );
@@ -314,22 +321,24 @@ export default function Portfolio() {
       location: "Montreal, QC",
       period: "May 2024 — Present",
       points: [
-        "Architected MCP server orchestrating multi-agent AI workflows, improving processing accuracy by 35% and reducing analysis time by 40%.",
-        "Built extensible multi-agent RAG architecture serving 10K+ document processing requests monthly.",
-        "Automated deployment pipelines using GitHub Actions and Docker for seamless CI/CD.",
-        "Refactored system architecture to enhance scalability and reliability under heavy load.",
+        "Architected and deployed a context-aware Model Context Protocol (MCP) server that orchestrates multi-agent workflows and tool calling for document analysis, raising accuracy by 35% and cutting analysis time by 40%.",
+        "Built the multi-agent RAG system that serves 10K+ document requests a month in real time, grounding LLM output in retrieved documents and live web search.",
+        "Designed specialized agents for PDF parsing, web search and JSON extraction that turn unstructured documents into structured data.",
+        "Automated the path to production for AI workflows and microservices with GitHub Actions and Docker, shortening deployments and reducing production incidents.",
+        "Refactored the system architecture for scalability and availability under heavy load, and secured it to OWASP standards.",
       ],
     },
     {
       role: "Software Developer",
       company: "OxAgile Inc",
       location: "Toronto, ON",
-      period: "Jan 2023 — Apr 2024",
+      period: "Aug 2023 — Apr 2024",
+      note: "Hired back after an internship, Jan — Apr 2023",
       points: [
-        "Engineered responsive React.js interfaces with TypeScript and Redux, boosting user engagement.",
-        "Designed RESTful APIs with Node.js handling 500K+ monthly requests with high availability.",
-        "Implemented real-time features via WebSockets for 1,000+ concurrent users with sub-100ms latency.",
-        "Applied modern React patterns and code-splitting, significantly reducing bundle size.",
+        "Designed and built the Node.js and Express APIs serving 500K+ requests a month with high availability.",
+        "Engineered live collaboration with WebSockets and Socket.io, keeping 1,000+ concurrent users in sync at under 100 ms latency.",
+        "Built responsive React, TypeScript and Redux interfaces with an improved UX design.",
+        "Applied code splitting, Suspense and modern React patterns to shrink the initial bundle and speed up page loads.",
       ],
     },
     {
@@ -338,64 +347,88 @@ export default function Portfolio() {
       location: "Toronto, ON",
       period: "May 2023 — Aug 2023",
       points: [
-        "Spearheaded critical API development using Java, Spring Boot, and Maven.",
-        "Crafted responsive user interfaces enhancing user experience across banking products.",
-        "Orchestrated CI/CD pipeline implementation, significantly reducing deployment time.",
+        "Developed a critical API in Java and Spring Boot, along with responsive user interfaces.",
+        "Implemented CI/CD pipelines that reduced deployment time.",
+        "Wrote Confluence documentation that shortened onboarding for new developers.",
       ],
     },
   ];
 
   const projects = [
     {
-      title: "Collaborative Code Editor Platform",
-      tech: ["React.js", "Spring Boot", "Docker", "Kubernetes", "WebSocket"],
+      title: "Coding Agent Harness",
+      link: "https://github.com/shivampatel304/coding_agent_harness",
+      tech: ["TypeScript", "Node.js", "OpenAI Responses API"],
       points: [
-        "Built scalable collaborative coding platform supporting 100+ concurrent users with real-time sync via WebSockets and Operational Transform.",
-        "Containerized with Docker and orchestrated with Kubernetes for high uptime and seamless horizontal scaling.",
+        "Open source terminal coding agent in about 500 lines with no agent framework. An orchestrator delegates to solver, tester and reviewer subagents, looping up to three rounds until tests and review pass.",
+        "Least-privilege tool access is enforced in code for each agent, with user approval before any file change or shell command.",
+        "Isolated subagent histories and automatic context compaction keep long sessions within the model's limits.",
       ],
     },
     {
-      title: "Distributed Movie Ticket Booking System",
-      tech: ["Java RMI", "UDP", "Distributed Systems", "Fault Tolerance"],
+      title: "Centralized Exchange",
+      status: "In progress",
+      link: "https://github.com/shivampatel304/Exness---Trading-Platform",
+      tech: ["TypeScript", "React", "Express", "PostgreSQL", "Prisma"],
       points: [
-        "Led development of a highly available distributed ticket booking system with fault-tolerant architecture.",
-        "Implemented UDP communication protocols and fault-tolerant strategies achieving significant downtime reduction.",
+        "Account system for a crypto trading platform: an Express and TypeScript API with JWT authentication, bcrypt password hashing and Zod request validation, backed by PostgreSQL and Prisma.",
+        "React and Material UI front end with a landing page, sign-up and sign-in flows, and protected routes.",
       ],
     },
     {
-      title: "A.I.ducation Analytics",
-      tech: ["PyTorch", "CNNs", "TensorFlow", "OpenCV", "Deep Learning"],
+      title: "Collaborative Code Editor",
+      tech: ["React", "Spring Boot", "WebSockets", "Docker", "Kubernetes"],
       points: [
-        "Developed CNN-based facial expression recognition model achieving 77% accuracy across 5 emotional states.",
-        "Implemented bias analysis and model refinement, improving fairness across diverse populations.",
+        "Real-time editor for 100+ concurrent users, using Operational Transform to keep simultaneous edits in sync.",
+        "Deployed on Kubernetes for horizontal scaling.",
+      ],
+    },
+    {
+      title: "Student Engagement Classifier",
+      tech: ["Python", "PyTorch", "CNNs", "OpenCV"],
+      points: [
+        "CNN that classifies five emotional states from facial expressions in real time at 77% accuracy.",
+        "Measured the model's demographic bias, then reduced it.",
       ],
     },
   ];
 
   const skillCategories = [
     {
-      category: "AI / ML Engineering",
+      category: "Agents & LLMs",
       icon: "⚡",
-      description: "Building intelligent systems and AI-powered products",
-      skills: ["LLM Integration", "RAG Pipelines", "Multi-Agent Systems", "NLP Workflows", "Generative AI", "Prompt Engineering", "Vector Databases", "Model Context Protocol", "AI Fine-tuning"],
+      description: "Designing agents that use tools, retrieval and memory well",
+      skills: ["Multi-Agent Orchestration", "Subagents", "Tool Calling", "MCP", "RAG", "Context Management", "Context Compaction", "Structured Extraction", "Human-in-the-Loop Approval", "Least-Privilege Tool Access", "Prompt Engineering"],
     },
     {
-      category: "Languages & Frameworks",
+      category: "Reliability & Evaluation",
+      icon: "✓",
+      description: "Checking AI output and keeping agents contained",
+      skills: ["AI Output Quality Testing", "Schema Validation with Retries", "Run Tracing", "Containerized or Restricted Execution"],
+    },
+    {
+      category: "AI Tools",
+      icon: "◎",
+      description: "Models, frameworks and vector stores",
+      skills: ["OpenAI API", "AWS Bedrock", "LangChain", "Hugging Face", "Pinecone", "Weaviate", "PyTorch"],
+    },
+    {
+      category: "Languages & Web",
       icon: "◆",
-      description: "Core technologies for full-stack development",
-      skills: ["JavaScript", "TypeScript", "Python", "Java", "C++", "React.js", "Next.js", "Node.js", "Express.js", "Redux", "Angular", "Spring Boot"],
+      description: "Full-stack product development",
+      skills: ["Python", "TypeScript", "JavaScript", "Java", "React", "Next.js", "Redux", "Node.js", "Express", "Spring Boot", "REST", "GraphQL", "WebSockets"],
     },
     {
       category: "Cloud & DevOps",
       icon: "☁",
-      description: "Infrastructure, deployment, and scalability",
-      skills: ["AWS EC2", "AWS Lambda", "AWS S3", "AWS Bedrock", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD Pipelines", "Microservices"],
+      description: "Infrastructure, deployment and scaling",
+      skills: ["AWS EC2", "AWS Lambda", "AWS S3", "Docker", "Kubernetes", "GitHub Actions", "Microservices"],
     },
     {
-      category: "Databases & Tools",
+      category: "Data",
       icon: "◇",
-      description: "Data storage, caching, and developer tooling",
-      skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "DynamoDB", "Pinecone", "Weaviate", "GraphQL", "WebSockets", "Git"],
+      description: "Storage and caching",
+      skills: ["PostgreSQL", "MongoDB", "Redis", "DynamoDB", "Prisma"],
     },
   ];
 
@@ -1022,7 +1055,7 @@ export default function Portfolio() {
 
         .projects-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
           gap: 1.5rem;
           margin-top: 3rem;
         }
@@ -1085,6 +1118,27 @@ export default function Portfolio() {
           position: absolute;
           left: 0;
         }
+
+        .project-card { height: 100%; }
+
+        .project-status {
+          display: inline-block;
+          font-family: var(--mono);
+          font-size: 0.7rem;
+          color: var(--accent3);
+          margin-bottom: 0.75rem;
+        }
+
+        .project-link {
+          display: inline-block;
+          margin-top: 0.75rem;
+          color: var(--accent);
+          font-size: 0.88rem;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .project-link:hover { text-decoration: underline; }
 
         /* ─── Contact ─── */
         .contact-section {
@@ -1237,16 +1291,15 @@ export default function Portfolio() {
           <span className="gradient-text">Shivam Patel</span>
         </h1>
         <p className="hero-sub">
-          Full-Stack Engineer & AI Builder — crafting intelligent systems<br />
-          and seamless digital experiences.
+          AI engineer who builds multi-agent systems and ships them to production, with the APIs, interfaces and pipelines around them.
         </p>
         <div style={{ minHeight: "1.5rem", marginTop: "0.5rem", animation: "fadeSlideUp 0.8s ease 0.4s both" }}>
           <TypingText
             texts={[
-              "Building multi-agent AI systems",
-              "Architecting scalable microservices",
-              "Crafting beautiful user interfaces",
-              "Deploying cloud-native solutions",
+              "Building multi-agent systems",
+              "Architecting MCP servers",
+              "Grounding LLMs with RAG",
+              "Shipping full-stack products",
             ]}
           />
         </div>
@@ -1272,10 +1325,10 @@ export default function Portfolio() {
         <div className="about-grid">
           <div className="about-text">
             <p>
-              I'm a Full-Stack Software Engineer with 3+ years of experience building scalable, production-grade applications and distributed systems. Currently based in Toronto, I specialize in developing and integrating AI-driven features into real-world products.
+              I'm an AI engineer in Toronto with 3+ years of experience. I build multi-agent systems and take them to production, from retrieval and tool calling to the APIs, interfaces and pipelines around them.
             </p>
             <p>
-              My expertise spans from architecting multi-agent AI workflows and RAG pipelines to building high-performance React interfaces and cloud-native microservices. I thrive at the intersection of AI engineering and full-stack development — turning complex technical challenges into elegant, reliable solutions.
+              At Azzera, I architected an MCP server that improved document analysis accuracy by 35% and cut analysis time by 40%. To learn how agents work underneath, I also wrote an open source coding agent harness from scratch, with subagents, permissioned tools and context compaction.
             </p>
             <p>
               I hold a Master of Applied Computer Science from Concordia University and a Bachelor of Engineering from Gujarat Technological University.
@@ -1292,22 +1345,22 @@ export default function Portfolio() {
             </div>
             <div className="stat-card">
               <span className="stat-number"><Counter end={10} suffix="K+" /></span>
-              <span className="stat-label">Docs Processed</span>
+              <span className="stat-label">Doc Requests / Month</span>
             </div>
             <div className="stat-card">
               <span className="stat-number"><Counter end={35} suffix="%" /></span>
-              <span className="stat-label">Accuracy Boost</span>
+              <span className="stat-label">Accuracy Gain</span>
             </div>
           </div>
         </div>
 
         <div className="edu-row">
           <GlowCard className="edu-card">
-            <h4>M.Sc. Applied Computer Science</h4>
+            <h4>Master of Applied Computer Science</h4>
             <p>Concordia University · 2022 – 2024</p>
           </GlowCard>
           <GlowCard className="edu-card">
-            <h4>B.Eng. Engineering</h4>
+            <h4>Bachelor of Engineering</h4>
             <p>Gujarat Technological University · 2018 – 2022</p>
           </GlowCard>
         </div>
@@ -1319,7 +1372,7 @@ export default function Portfolio() {
           <span className="section-tag">{/*// Experience */}</span>
           <h2 className="section-title">Where I've Built Things</h2>
           <p className="section-desc" style={{ margin: "0 auto" }}>
-            From AI-powered document analysis to real-time collaborative platforms and banking systems.
+            From AI document analysis to real-time collaboration and banking systems.
           </p>
         </div>
         <div className="timeline">
@@ -1331,9 +1384,9 @@ export default function Portfolio() {
 
       {/* Skills */}
       <Section id="skills" className="skills-section">
-        <span className="section-tag">// Tech Stack</span>
+        <span className="section-tag">{"// Tech Stack"}</span>
         <h2 className="section-title">Tools of the Trade</h2>
-        <p className="section-desc">Technologies I work with daily to build intelligent, scalable systems.</p>
+        <p className="section-desc">What I use to build agents and the products around them.</p>
         <div className="skills-grid">
           {skillCategories.map((cat, ci) => (
             <GlowCard key={ci} className="skill-category-card">
@@ -1358,7 +1411,7 @@ export default function Portfolio() {
           <span className="section-tag">{/*// Projects*/}</span>
           <h2 className="section-title">Featured Work</h2>
           <p className="section-desc" style={{ margin: "0 auto" }}>
-            Side projects and explorations that push boundaries.
+            Things I build to learn how they work underneath.
           </p>
         </div>
         <div className="projects-grid">
@@ -1374,7 +1427,7 @@ export default function Portfolio() {
         <span className="section-tag">{/*// Get in Touch*/}</span>
         <h2 className="section-title">Let's Build Something<br />Together</h2>
         <p className="section-desc" style={{ margin: "0 auto" }}>
-          Whether you need a full-stack engineer, AI integration expertise, or want to discuss a project — I'd love to hear from you.
+          Hiring for an AI or full-stack role, or want to talk about agents, MCP and retrieval? I'd love to hear from you.
         </p>
         <div className="contact-links">
           <a className="contact-link" href="mailto:shivampatel0304@gmail.com">
