@@ -4,6 +4,8 @@
   "private": true,
   "homepage": "https://craftedbyshivam.com",
   "dependencies": {
+    "@fontsource-variable/funnel-display": "^6.0.0",
+    "@fontsource-variable/funnel-sans": "^6.0.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

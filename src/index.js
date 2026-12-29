@@ -1,3 +1,5 @@
+import "@fontsource-variable/funnel-display";
+import "@fontsource-variable/funnel-sans";
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';

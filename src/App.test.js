@@ -1,16 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
-
-beforeAll(() => {
-  global.IntersectionObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  };
-  HTMLCanvasElement.prototype.getContext = () => ({
-    clearRect() {}, beginPath() {}, arc() {}, fill() {}, moveTo() {}, lineTo() {}, stroke() {},
-  });
-});
 
 test('shows the main projects with their GitHub links', () => {
   render(<App />);
@@ -19,3 +8,23 @@ test('shows the main projects with their GitHub links', () => {
   );
   expect(screen.getByRole('link', { name: 'Centralized Exchange on GitHub' })).toBeInTheDocument();
 });
+
+test('the agent replay runs to approval when the visitor says yes twice', async () => {
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Yes' }, { timeout: 4000 }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Yes' }, { timeout: 4000 }));
+  expect(await screen.findByText(/Verdict: approved/, {}, { timeout: 4000 })).toBeInTheDocument();
+}, 15000);
+
+test('links to X from the hero and the footer', () => {
+  render(<App />);
+  const links = screen.getAllByRole('link', { name: 'X' });
+  expect(links).toHaveLength(2);
+  links.forEach((l) => expect(l).toHaveAttribute('href', 'https://x.com/ShivamPatel100X'));
+});
+
+test('refusing the edit stops the replay', async () => {
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: 'No' }, { timeout: 4000 }));
+  expect(await screen.findByText(/the file was not changed/, {}, { timeout: 4000 })).toBeInTheDocument();
+}, 15000);
