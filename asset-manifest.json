@@ -1,15 +1,21 @@
 {
   "files": {
-    "main.css": "/static/css/main.e6c13ad2.css",
-    "main.js": "/static/js/main.e4e891bb.js",
+    "main.css": "/static/css/main.6b0fe201.css",
+    "main.js": "/static/js/main.06e70fb3.js",
     "static/js/453.635f5f07.chunk.js": "/static/js/453.635f5f07.chunk.js",
+    "static/media/funnel-display-latin-wght-normal.woff2": "/static/media/funnel-display-latin-wght-normal.405db1f20d0ccac33496.woff2",
+    "static/media/funnel-sans-latin-wght-normal.woff2": "/static/media/funnel-sans-latin-wght-normal.1fe71341b3dbeafadf41.woff2",
+    "static/media/funnel-sans-latin-ext-wght-normal.woff2": "/static/media/funnel-sans-latin-ext-wght-normal.59ab87655bd29fa9aa2c.woff2",
+    "static/media/funnel-display-latin-ext-wght-normal.woff2": "/static/media/funnel-display-latin-ext-wght-normal.292f1374724968954ebf.woff2",
+    "static/media/funnel-sans-extra-wght-normal.woff2": "/static/media/funnel-sans-extra-wght-normal.dc239dd28749640dd25e.woff2",
+    "static/media/funnel-display-extra-wght-normal.woff2": "/static/media/funnel-display-extra-wght-normal.3cc19bb2676ff7575fee.woff2",
     "index.html": "/index.html",
-    "main.e6c13ad2.css.map": "/static/css/main.e6c13ad2.css.map",
-    "main.e4e891bb.js.map": "/static/js/main.e4e891bb.js.map",
+    "main.6b0fe201.css.map": "/static/css/main.6b0fe201.css.map",
+    "main.06e70fb3.js.map": "/static/js/main.06e70fb3.js.map",
     "453.635f5f07.chunk.js.map": "/static/js/453.635f5f07.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.e6c13ad2.css",
-    "static/js/main.e4e891bb.js"
+    "static/css/main.6b0fe201.css",
+    "static/js/main.06e70fb3.js"
   ]
 }
