@@ -77,6 +77,7 @@ export default function App() {
             <p className="run-note">
               A shortened replay of <Out href={harnessUrl}>my coding agent</Out>. It asks before
               every edit and command, so the next step is yours.
+              And if you click an agent, it flies.
             </p>
           </div>
         </div>

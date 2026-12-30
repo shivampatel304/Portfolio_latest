@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Flyer from "./Flyer";
+import { reducedMotion } from "./motion";
 
 // The four agents in the harness, drawn as characters. Their eyes follow the pointer.
 const BODIES = {
@@ -13,21 +15,52 @@ const MOUTHS = {
   sad: "M40 87 Q50 77 60 87",
 };
 
-function Bot({ name, on, mood, delay }) {
+export function Drawing({ name, mood, box = "0 0 100 130", ...rest }) {
   return (
-    <div className={`bot ${name.toLowerCase()} ${on ? "on" : ""} ${mood}`} style={{ "--d": `${delay}ms` }}>
-      <svg viewBox="0 0 100 130">
-        <g className="body">{BODIES[name]}</g>
-        <g className="eyes">
-          <circle cx="34" cy="56" r="12" /><circle cx="66" cy="56" r="12" />
-          <g className="pupils"><circle cx="34" cy="56" r="6" /><circle cx="66" cy="56" r="6" /></g>
-        </g>
-        {name === "Reviewer" && (
-          <path className="glasses" d="M18 56a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M50 56a16 16 0 1 0 32 0a16 16 0 1 0 -32 0" />
-        )}
-        <path className="mouth" d={MOUTHS[mood]} />
-      </svg>
-    </div>
+    <svg viewBox={box} {...rest}>
+      <g className="body">{BODIES[name]}</g>
+      <g className="eyes">
+        <circle cx="34" cy="56" r="12" /><circle cx="66" cy="56" r="12" />
+        <g className="pupils"><circle cx="34" cy="56" r="6" /><circle cx="66" cy="56" r="6" /></g>
+      </g>
+      {name === "Reviewer" && (
+        <path className="glasses" d="M18 56a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M50 56a16 16 0 1 0 32 0a16 16 0 1 0 -32 0" />
+      )}
+      <path className="mouth" d={MOUTHS[mood]} />
+    </svg>
+  );
+}
+
+// Click to send an agent flying. It comes back to its seat on its own.
+function Bot({ name, on, mood, delay }) {
+  const seat = useRef(null);
+  const kick = useRef(null);
+  const [flying, setFlying] = useState(false);
+  const [smile, setSmile] = useState(false);
+
+  useEffect(() => {
+    if (!smile) return;
+    const id = setTimeout(() => setSmile(false), 1200);
+    return () => clearTimeout(id);
+  }, [smile]);
+
+  const play = () => {
+    if (reducedMotion()) setSmile(true);
+    else if (flying) kick.current?.();
+    else setFlying(true);
+  };
+
+  return (
+    <>
+      <button
+        type="button" onClick={play} aria-label={`Send ${name} flying`}
+        className={`bot bot-look ${name.toLowerCase()} ${on || smile ? "on" : ""} ${mood} ${flying ? "away" : ""}`}
+        style={{ "--d": `${delay}ms` }}
+      >
+        <Drawing name={name} mood={smile ? "happy" : mood} ref={seat} aria-hidden="true" />
+      </button>
+      {flying && <Flyer name={name} seat={seat.current} kick={kick} onHome={() => setFlying(false)} />}
+    </>
   );
 }
 
@@ -60,7 +93,7 @@ export default function Crew({ active = [], mood = "calm", className = "" }) {
   }, []);
 
   return (
-    <div className={`crew ${className}`} ref={ref} aria-hidden="true">
+    <div className={`crew ${className}`} ref={ref} role="group" aria-label="The four agents">
       {Object.keys(BODIES).map((n, i) => (
         <Bot key={n} name={n} on={active.includes(n)} mood={mood} delay={i * 110} />
       ))}
